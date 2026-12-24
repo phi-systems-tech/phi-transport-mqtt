@@ -49,7 +49,7 @@ broker lets in: on the box `phi-mosquitto` listens on loopback only.
 - A clean `stop()` flushes "offline" before it disconnects; a backlog of more than the
   socket buffer queued just before (a very large house replayed right before a stop) could
   still keep it from going out. The will covers a connection that dies.
-- Scene removal has no core event; the scene list is read again every 60 s.
+- The scene list is read again every 60 s, on top of the scene events.
 
 ## License
 
@@ -312,8 +312,8 @@ With a foreign broker use the account from the `broker{}` block.
   `cmd.scenes.list` and `cmd.devices.list`. Events that arrive before the device list are
   buffered (5000, then one full resync) and replayed.
 - After that: `event.device.*`, `event.channel.stateChanged`, `event.adapter.*`,
-  `event.room.*` and `event.scene.updated` keep the model current. Core sends no event when
-  a scene is removed, so the scene list is read every 60 s.
+  `event.room.*` and `event.scene.*` keep the model current. The scene list is also read
+  every 60 s.
 - Code layout: `phi_mqtt_core` (static) holds the model (`model.*`), the topic tree
   (`topics.*`), the payloads (`payload.*`), the command parser (`command.*`) and the ledger
   of retained topics (`retained.*`) - all without broker or core - plus the broker link

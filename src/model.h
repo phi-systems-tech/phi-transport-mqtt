@@ -206,6 +206,7 @@ public:
     Touched upsertRoom(const Json &room);
     Touched removeRoom(int roomId);
     Touched upsertScene(const Json &scene);
+    Touched removeScene(int sceneId);
 
     struct StateChange {
         const Device *device = nullptr;

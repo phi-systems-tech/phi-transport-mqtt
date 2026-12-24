@@ -709,7 +709,7 @@ void testModelEvents()
     CHECK(m.device(10) == nullptr && touched.devices.count(10) && touched.topology);
     CHECK(m.findChannel(101).channel == nullptr);
 
-    // A snapshot of scenes that lacks one removes it (core says nothing when a scene goes).
+    // A snapshot of scenes that lacks one removes it.
     touched = m.applyScenes(Json::array());
     CHECK(touched.scenes.count(20) && m.scene(20) == nullptr);
 }

@@ -40,8 +40,8 @@ constexpr const char *kBackendName = "mqtt@main";
 constexpr std::size_t kMaxEarlyEvents = 5000;
 constexpr std::chrono::seconds kRetryCore{10};
 constexpr std::chrono::seconds kRetryCredentials{30};
-// core announces a scene when it changes but never when it goes away, so the
-// list is read again now and then.
+// Core announces a scene that changes or goes away; the list is still read
+// again now and then.
 constexpr std::chrono::seconds kSceneRefresh{60};
 // Many device changes arrive in a burst (an adapter reconnecting); the
 // description of the whole house is said once after it.
@@ -407,7 +407,7 @@ void MqttTransport::onCoreEvent(std::string_view topic, std::string_view payload
     static const char *const handled[] = {
         "event.device.added", "event.device.changed", "event.device.removed", "event.channel.stateChanged",
         "event.adapter.added", "event.adapter.updated", "event.adapter.removed", "event.adapter.connectionStateChanged",
-        "event.room.updated", "event.room.removed", "event.scene.updated",
+        "event.room.updated", "event.room.removed", "event.scene.updated", "event.scene.removed",
     };
     if (std::none_of(std::begin(handled), std::end(handled), [&](const char *t) { return topic == t; })) return;
     const Json payload = Json::parse(payloadJson, nullptr, false);
@@ -481,6 +481,10 @@ void MqttTransport::handleEvent(std::string_view topic, const Json &payload)
     }
     if (topic == "event.scene.updated") {
         refresh(m_model.upsertScene(object("scene")));
+        return;
+    }
+    if (topic == "event.scene.removed") {
+        refresh(m_model.removeScene(payload.value("sceneId", 0)));
         return;
     }
     // event.device.*

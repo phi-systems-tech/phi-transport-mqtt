@@ -684,6 +684,20 @@ void runDiscovery(Loop &loop, int port)
     CHECK(waitFor(loop, [&]() { return parsed(ha.last(config("10")))["dev"]["sa"] == "Cooking"; }));
     feed(core, "event.scene.updated", {{"scene", {{"id", 22}, {"name", "Morning"}, {"roomId", 0}}}});
     CHECK(waitFor(loop, [&]() { return parsed(ha.last(config("scenes")))["cmps"].contains("scene_22"); }));
+    // A scene removed leaves the broker and the scenes device; the last one takes the device with it.
+    CHECK(waitFor(loop, [&]() { return spy.last("phid/scene/22") && !spy.last("phid/scene/22")->payload.empty(); }));
+    feed(core, "event.scene.removed", {{"sceneId", 22}});
+    CHECK(waitFor(loop, [&]() {
+        const Heard *state = spy.last("phid/scene/22"), *cfg = ha.last(config("scenes"));
+        if (!state || !state->payload.empty() || !cfg || cfg->payload.empty()) return false;
+        const Json cmps = parsed(cfg)["cmps"];
+        return !cmps.contains("scene_22") && cmps.contains("scene_20");
+    }));
+    feed(core, "event.scene.removed", {{"sceneId", 20}});
+    CHECK(waitFor(loop, [&]() {
+        const Heard *state = spy.last("phid/scene/20"), *cfg = ha.last(config("scenes"));
+        return state && state->payload.empty() && cfg && cfg->payload.empty();
+    }));
     feed(core, "event.device.removed", {{"device", device(11, 2, "Hall sensor", 0, Json::array())["device"]}});
     CHECK(waitFor(loop, [&]() { return ha.last(config("11")) && ha.last(config("11"))->payload.empty(); }));
 

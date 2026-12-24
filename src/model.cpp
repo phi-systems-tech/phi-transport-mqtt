@@ -472,6 +472,15 @@ Touched Model::upsertScene(const Json &json)
     return t;
 }
 
+Touched Model::removeScene(int sceneId)
+{
+    Touched t;
+    if (m_scenes.erase(sceneId) == 0) return t;
+    t.scenes.insert(sceneId);
+    t.topology = true;
+    return t;
+}
+
 Model::StateChange Model::findChannel(int channelId) const
 {
     StateChange found;
