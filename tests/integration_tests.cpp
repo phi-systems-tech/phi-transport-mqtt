@@ -384,7 +384,7 @@ void runEndpoint(Loop &loop, int port)
     CHECK(spy.last("phi/bridge/info"));
     if (const Heard *info = spy.last("phi/bridge/info")) {
         const Json j = Json::parse(info->payload);
-        CHECK(j["instance"] == "Test House" && j["tenant"] == "1" && j["version"] == "0.3.0" && j["sdk"] == kTransportApiVersion);
+        CHECK(j["instance"] == "Test House" && j["tenant"] == "1" && j["version"] == PHI_MQTT_VERSION && j["sdk"] == kTransportApiVersion);
     }
     if (const Heard *devices = spy.last("phi/bridge/devices")) {
         const Json j = Json::parse(devices->payload);
@@ -625,7 +625,7 @@ void runDiscovery(Loop &loop, int port)
     {
         const Json j = parsed(ha.last(config("10")));
         CHECK(j["dev"]["ids"] == Json::array({"phi_" + box + "_10"}) && j["dev"]["name"] == "Kitchen light" && j["dev"]["sa"] == "Kitchen");
-        CHECK(j["o"]["name"] == "phi" && j["o"]["sw"] == "0.3.0");
+        CHECK(j["o"]["name"] == "phi" && j["o"]["sw"] == PHI_MQTT_VERSION);
         CHECK(j["availability_mode"] == "all" && j["availability"].size() == 2);
         CHECK(j["availability"][0]["topic"] == "phid/bridge/state" && j["availability"][1]["topic"] == "phid/device/10/availability");
         CHECK(j["cmps"]["power"]["p"] == "light" && j["cmps"]["power"]["brightness_command_topic"] == "phid/device/10/brightness/set");

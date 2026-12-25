@@ -99,6 +99,7 @@ if(BUILD_TESTING)
     # facade. Skipped (exit 77) where /usr/sbin/mosquitto is missing.
     add_executable(mqtt_integration_tests tests/integration_tests.cpp)
     target_link_libraries(mqtt_integration_tests PRIVATE phi_mqtt_core ${PHI_TRANSPORT_API_TARGET})
+    target_compile_definitions(mqtt_integration_tests PRIVATE PHI_MQTT_VERSION="${PROJECT_VERSION}")
     add_test(NAME mqtt_integration_tests COMMAND mqtt_integration_tests)
     set_tests_properties(mqtt_integration_tests PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120)
 endif()
