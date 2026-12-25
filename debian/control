@@ -7,7 +7,7 @@ Build-Depends:
  cmake,
  ninja-build,
  pkgconf,
- phi-transport-api-dev (>= 2.2.0),
+ phi-transport-api-dev (>= 2.3.0),
  libphi-runtime-dev,
  libphi-runtime-mqtt-dev,
  nlohmann-json3-dev

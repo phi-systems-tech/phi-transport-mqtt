@@ -15,7 +15,7 @@ include(CTest)
 
 find_package(nlohmann_json REQUIRED)
 find_package(phi-runtime-mqtt CONFIG REQUIRED)
-find_package(phi-transport-api 2.2.0 CONFIG QUIET)
+find_package(phi-transport-api 2.3.0 CONFIG QUIET)
 if(NOT TARGET phicore::transport-api AND NOT TARGET phi_transport_api)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../phi-transport-api/CMakeLists.txt")
         add_subdirectory(
